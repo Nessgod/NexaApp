@@ -1,0 +1,53 @@
+name: nexa
+description: "A new Flutter project."
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.7.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  shared_preferences: ^2.5.3
+  cupertino_icons: 1.0.8
+  dio: ^5.9.0
+  path: ^1.9.1
+  sqflite: ^2.4.2
+  connectivity_plus: ^7.0.0
+  flutter_dotenv: ^6.0.0
+  image_picker: ^1.1.2
+  image: ^4.2.0
+  flutter_map: ^7.0.2
+  latlong2: ^0.9.0
+  http: ^1.2.0
+  geolocator: ^12.0.0
+  flutter_tts: ^4.0.0
+  intl: ^0.19.0
+  table_calendar: ^3.1.2
+  dropdown_search: ^5.0.6
+  flutter_localization: ^0.3.3
+  flutter_foreground_task: ^9.1.0
+  background_fetch: ^1.3.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  flutter_native_splash: ^2.4.1
+
+flutter:
+  uses-material-design: true
+  assets:
+    - lib/assets/imagen/
+    - .env
+
+flutter_native_splash:
+  color: "#FFFFFF"
+  image: lib/assets/imagen/logo_Nexa_Lg.png
+  android_12:
+    image: lib/assets/imagen/logo_Nexa_Lg.png
+    icon_background_color: "#FFFFFF"
+  android: true
+  ios: true

@@ -1,0 +1,46 @@
+workflows:
+  ios-release:
+    name: iOS Release (TestFlight)
+    max_build_duration: 60
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+      vars:
+        # Configura esto en Codemagic UI (Environment variables)
+        BUNDLE_ID: "com.yourcompany.nexa" # TODO: cambia al Bundle ID real de ios/Runner
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: main
+          include: true
+          source: true
+    scripts:
+      - name: Flutter version & deps
+        script: |
+          flutter --version
+          flutter pub get
+      - name: Set up signing (Automatic via App Store Connect)
+        script: |
+          # Requiere configurar en Codemagic las variables:
+          # APP_STORE_CONNECT_API_KEY_ID, APP_STORE_CONNECT_ISSUER_ID, APP_STORE_CONNECT_API_KEY
+          keychain initialize
+          app-store-connect fetch-signing-files "$BUNDLE_ID" --type IOS_APP_STORE --create
+          keychain add-certificates
+          xcode-project use-profiles
+      - name: Build iOS .ipa
+        script: |
+          flutter build ipa --release --build-name=$CM_BUILD_NAME --build-number=$CM_BUILD_NUMBER
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - build/ios/archive/*.xcarchive
+    publishing:
+      app_store_connect:
+        apple_id: $APPLE_ID # Tu Apple ID (email), configurar en Codemagic
+        api_key_id: $APP_STORE_CONNECT_API_KEY_ID
+        api_key_issuer_id: $APP_STORE_CONNECT_ISSUER_ID
+        api_key: $APP_STORE_CONNECT_API_KEY
+        submit_to_testflight: true
+        beta_groups:
+          - Internal Testers
